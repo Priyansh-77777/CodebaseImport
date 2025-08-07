@@ -1,0 +1,286 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(0, 0%, 100%);
+  --foreground: hsl(222, 84%, 4%);
+  --card: hsl(0, 0%, 100%);
+  --card-foreground: hsl(222, 84%, 4%);
+  --popover: hsl(0, 0%, 100%);
+  --popover-foreground: hsl(222, 84%, 4%);
+  --primary: hsl(262, 83%, 58%);
+  --primary-foreground: hsl(210, 40%, 98%);
+  --secondary: hsl(210, 40%, 96%);
+  --secondary-foreground: hsl(222, 84%, 4%);
+  --muted: hsl(210, 40%, 96%);
+  --muted-foreground: hsl(215, 16%, 47%);
+  --accent: hsl(42, 93%, 56%);
+  --accent-foreground: hsl(222, 84%, 4%);
+  --destructive: hsl(0, 84%, 60%);
+  --destructive-foreground: hsl(210, 40%, 98%);
+  --border: hsl(214, 32%, 91%);
+  --input: hsl(214, 32%, 91%);
+  --ring: hsl(262, 83%, 58%);
+  --radius: 0.75rem;
+  
+  /* Game-specific colors */
+  --game-bg: linear-gradient(135deg, hsl(222, 84%, 5%) 0%, hsl(220, 13%, 18%) 50%, hsl(215, 25%, 27%) 100%);
+  --mafia: hsl(0, 73%, 41%);
+  --mafia-foreground: hsl(0, 0%, 100%);
+  --doctor: hsl(142, 71%, 45%);
+  --doctor-foreground: hsl(0, 0%, 100%);
+  --detective: hsl(221, 83%, 53%);
+  --detective-foreground: hsl(0, 0%, 100%);
+  --civilian: hsl(215, 14%, 34%);
+  --civilian-foreground: hsl(0, 0%, 100%);
+}
+
+.dark {
+  --background: hsl(222, 84%, 4%);
+  --foreground: hsl(210, 40%, 98%);
+  --card: hsl(222, 84%, 4%);
+  --card-foreground: hsl(210, 40%, 98%);
+  --popover: hsl(222, 84%, 4%);
+  --popover-foreground: hsl(210, 40%, 98%);
+  --primary: hsl(262, 83%, 58%);
+  --primary-foreground: hsl(210, 40%, 98%);
+  --secondary: hsl(217, 32%, 17%);
+  --secondary-foreground: hsl(210, 40%, 98%);
+  --muted: hsl(217, 32%, 17%);
+  --muted-foreground: hsl(215, 16%, 57%);
+  --accent: hsl(42, 93%, 56%);
+  --accent-foreground: hsl(222, 84%, 4%);
+  --destructive: hsl(0, 62%, 30%);
+  --destructive-foreground: hsl(210, 40%, 98%);
+  --border: hsl(217, 32%, 17%);
+  --input: hsl(217, 32%, 17%);
+  --ring: hsl(262, 83%, 58%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  /* Game-specific styling */
+  .bg-game-gradient {
+    background: var(--game-bg);
+  }
+
+  /* Role-specific variants */
+  .variant-mafia {
+    @apply bg-red-500/20 text-red-400 border-red-500/30;
+  }
+
+  .variant-doctor {
+    @apply bg-green-500/20 text-green-400 border-green-500/30;
+  }
+
+  .variant-detective {
+    @apply bg-blue-500/20 text-blue-400 border-blue-500/30;
+  }
+
+  .variant-civilian {
+    @apply bg-gray-500/20 text-gray-400 border-gray-500/30;
+  }
+
+  /* Custom button variants */
+  .btn-game {
+    @apply bg-gradient-to-r from-primary to-purple-600 hover:from-purple-600 hover:to-primary text-white font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-primary/25;
+  }
+
+  .btn-accent {
+    @apply bg-gradient-to-r from-accent to-yellow-500 hover:from-yellow-500 hover:to-accent text-gray-900 font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-accent/25;
+  }
+
+  .btn-success {
+    @apply bg-gradient-to-r from-green-500 to-emerald-500 hover:from-emerald-500 hover:to-green-500 text-white font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-green-500/25;
+  }
+
+  .btn-danger {
+    @apply bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-500 text-white font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-red-500/25;
+  }
+
+  /* Glass morphism cards */
+  .card-glass {
+    @apply bg-gradient-to-br from-gray-800/50 to-gray-900/50 backdrop-blur-lg border-gray-700/50 shadow-2xl;
+  }
+
+  .card-glass-hover {
+    @apply hover:shadow-primary/20 transition-all duration-300 hover:scale-105;
+  }
+
+  /* Phase indicators */
+  .phase-night {
+    @apply bg-primary/20 border-primary/30 text-primary;
+  }
+
+  .phase-day {
+    @apply bg-accent/20 border-accent/30 text-accent;
+  }
+
+  .phase-voting {
+    @apply bg-amber-500/20 border-amber-500/30 text-amber-400;
+  }
+
+  .phase-ended {
+    @apply bg-gray-500/20 border-gray-500/30 text-gray-400;
+  }
+
+  /* Player status indicators */
+  .player-alive {
+    @apply border-green-500/30 bg-green-500/10;
+  }
+
+  .player-dead {
+    @apply border-red-500/30 bg-red-500/10 opacity-60;
+  }
+
+  .player-host {
+    @apply ring-2 ring-primary/30;
+  }
+
+  .player-selected {
+    @apply border-primary bg-primary/10;
+  }
+
+  /* Animations */
+  .animate-pulse-slow {
+    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-in-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.3s ease-out;
+  }
+
+  @keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+
+  @keyframes slideUp {
+    0% { 
+      transform: translateY(20px); 
+      opacity: 0; 
+    }
+    100% { 
+      transform: translateY(0); 
+      opacity: 1; 
+    }
+  }
+
+  /* Scrollbar styling */
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    @apply bg-gray-800/20;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    @apply bg-gray-600/50 rounded-full;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    @apply bg-gray-500/70;
+  }
+
+  /* Typography */
+  .text-gradient-primary {
+    @apply bg-gradient-to-r from-primary via-purple-400 to-accent bg-clip-text text-transparent;
+  }
+
+  .text-gradient-accent {
+    @apply bg-gradient-to-r from-accent to-yellow-400 bg-clip-text text-transparent;
+  }
+
+  /* Focus states */
+  .focus-ring {
+    @apply focus:ring-2 focus:ring-primary focus:border-transparent transition-all;
+  }
+
+  .focus-ring-accent {
+    @apply focus:ring-2 focus:ring-accent focus:border-transparent transition-all;
+  }
+
+  /* Game log styling */
+  .game-log {
+    @apply space-y-2 text-sm max-h-48 overflow-y-auto scrollbar-thin;
+  }
+
+  .game-log-entry {
+    @apply flex items-start space-x-2 text-gray-300;
+  }
+
+  .game-log-bullet {
+    @apply w-1 h-1 bg-gray-500 rounded-full mt-2 flex-shrink-0;
+  }
+
+  /* Voting indicators */
+  .vote-indicator {
+    @apply w-2 h-2 rounded-full;
+  }
+
+  .vote-indicator-active {
+    @apply bg-accent;
+  }
+
+  .vote-indicator-inactive {
+    @apply bg-gray-500 opacity-30;
+  }
+
+  /* Status badges */
+  .status-waiting {
+    @apply inline-flex items-center space-x-2 bg-green-500/20 border border-green-500/30 rounded-lg px-3 py-1 text-green-400;
+  }
+
+  .status-in-progress {
+    @apply inline-flex items-center space-x-2 bg-amber-500/20 border border-amber-500/30 rounded-lg px-3 py-1 text-amber-400;
+  }
+
+  .status-ended {
+    @apply inline-flex items-center space-x-2 bg-red-500/20 border border-red-500/30 rounded-lg px-3 py-1 text-red-400;
+  }
+
+  /* Room code styling */
+  .room-code {
+    @apply font-mono text-lg tracking-widest text-center;
+  }
+
+  /* Empty slot styling */
+  .empty-slot {
+    @apply bg-gray-800/30 border-2 border-dashed border-gray-600/50 rounded-lg p-4 flex items-center justify-center text-gray-500;
+  }
+
+  /* Hover effects */
+  .hover-lift {
+    @apply transition-all duration-300 hover:scale-105;
+  }
+
+  .hover-glow {
+    @apply transition-all duration-300 hover:shadow-lg;
+  }
+
+  .hover-glow-primary {
+    @apply hover:shadow-primary/25;
+  }
+
+  .hover-glow-accent {
+    @apply hover:shadow-accent/25;
+  }
+
+  /* Modal backdrop */
+  .modal-backdrop {
+    @apply fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4;
+  }
+}
